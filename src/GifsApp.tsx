@@ -1,19 +1,21 @@
 import { useState } from "react"
-import { GifList } from "./gifs/components/GifList"
+import { GifList } from './gifs/components/GifList'
 import { PreviousSearches } from "./gifs/components/PreviousSearches"
-import { mockGifs } from "./mock-data/gifs.mock"
 import { CustomHeader } from "./shared/components/CustomHeader"
 import { SearchBar } from "./shared/components/SearchBar"
+import { getGifsByQuery } from "./gifs/actions/get-gifs-by-query.action"
+import type { Gif } from "./gifs/interfaces/gif.interface"
 
 export const GifsApp = () => {
 
-  const [previousTerms, setPreviousTerms] = useState([''])
+  const [previousTerms, setPreviousTerms] = useState<string[]>([])
+  const [gifs, setGifs] = useState<Gif[]>([])
 
   const handleTermCLick = (term: string) => {
     console.log(term)
   }
 
-  const handleSearch = (query: string = '') => {
+  const handleSearch = async (query: string = '') => {
 
     const formattedQuery = query.trim().toLowerCase()
 
@@ -22,6 +24,10 @@ export const GifsApp = () => {
     if (previousTerms.includes(formattedQuery)) return
 
     setPreviousTerms([formattedQuery, ...previousTerms.slice(0, 7)])
+
+    const gifsResponse = await getGifsByQuery(query)
+
+    setGifs(gifsResponse)
   }
 
   return (
@@ -36,7 +42,7 @@ export const GifsApp = () => {
       <PreviousSearches searches={previousTerms} onLabelClicked={handleTermCLick} />
 
       {/* Gifs */}
-      <GifList gifs={mockGifs} />
+      <GifList gifs={gifs} />
     </>
   )
 }
