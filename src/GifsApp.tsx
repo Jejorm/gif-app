@@ -7,10 +7,21 @@ import { SearchBar } from "./shared/components/SearchBar"
 
 export const GifsApp = () => {
 
-  const [previousTerms, setPreviousTerms] = useState(['react'])
+  const [previousTerms, setPreviousTerms] = useState([''])
 
   const handleTermCLick = (term: string) => {
     console.log(term)
+  }
+
+  const handleSearch = (query: string = '') => {
+
+    const formattedQuery = query.trim().toLowerCase()
+
+    if (query.trim().length === 0) return
+
+    if (previousTerms.includes(formattedQuery)) return
+
+    setPreviousTerms([formattedQuery, ...previousTerms.slice(0, 7)])
   }
 
   return (
@@ -19,7 +30,7 @@ export const GifsApp = () => {
       <CustomHeader title="Gifs Search" description="Discover and share the perfect Gif" />
 
       {/* SearchBar */}
-      <SearchBar placeholder='Search Gifs' />
+      <SearchBar placeholder='Search Gifs' onInputSearch={handleSearch} />
 
       {/* PreviousSearches  */}
       <PreviousSearches searches={previousTerms} onLabelClicked={handleTermCLick} />
