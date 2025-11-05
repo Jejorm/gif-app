@@ -11,11 +11,14 @@ export const useGifs = () => {
 
   // const gifsCache: Record<string, Gif[]> = {}
 
-  const handleTermCLick = (term: string) => {
+  const handleTermCLick = async (term: string) => {
     if (gifsCache.current[term]) {
       setGifs(gifsCache.current[term])
       return
     }
+
+    const gifs = await getGifsByQuery(term)
+    setGifs(gifs)
   }
 
   const handleSearch = async (query: string = '') => {
